@@ -1,16 +1,11 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>dl</title>
-<style>body{font-family:sans-serif;background:#222;color:#fff}button{display:block;width:90%;margin:14px auto;padding:22px;background:#FED102;color:#000;font-size:28px;border:0;border-radius:12px}#s{font-size:22px;margin:14px}</style></head><body>
-<button onclick="go()">6장 한 번에 저장</button>
-<div id="s"></div>
+<style>body{font-family:sans-serif;background:#222;color:#fff}button{display:inline-block;width:30%;margin:10px 1%;padding:30px 0;background:#FED102;color:#000;font-size:30px;border:0;border-radius:12px}</style></head><body>
+<button id="b1" onclick="dl(1)">1</button><button id="b2" onclick="dl(2)">2</button><button id="b3" onclick="dl(3)">3</button><button id="b4" onclick="dl(4)">4</button><button id="b5" onclick="dl(5)">5</button><button id="b6" onclick="dl(6)">6</button>
 <script>
-async function go(){
- const s=document.getElementById('s');
- for(let i=1;i<=6;i++){
-  const r=await fetch('https://raw.githubusercontent.com/boardgametldr/boardgametldr-videos/main/c/tip_cafe_'+i+'.jpg');
-  const b=await r.blob(); const u=URL.createObjectURL(b);
-  const a=document.createElement('a'); a.href=u; a.download='tip_cafe_'+i+'.jpg'; document.body.appendChild(a); a.click(); a.remove();
-  s.textContent='저장 '+i+'/6'; await new Promise(z=>setTimeout(z,1500));
- }
- s.textContent='완료 6/6';
+async function dl(i){
+ const r=await fetch('https://raw.githubusercontent.com/boardgametldr/boardgametldr-videos/main/c/tip_cafe_'+i+'.jpg');
+ const b=await r.blob(); const u=URL.createObjectURL(b);
+ const a=document.createElement('a'); a.href=u; a.download='tip_cafe_'+i+'.jpg'; document.body.appendChild(a); a.click(); a.remove();
+ document.getElementById('b'+i).style.background='#6c6';
 }
 </script></body></html>
