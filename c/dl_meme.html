@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font-family:sans-serif;padding:30px">
+<button id="b" style="font-size:40px;padding:30px">고양이 릴스 받기</button><p id="s"></p>
+<script>
+document.getElementById('b').onclick=async()=>{const s=document.getElementById('s');s.textContent='받는 중...';
+const r=await fetch('https://raw.githubusercontent.com/boardgametldr/boardgametldr-videos/main/c/meme_cat_reel7.mp4');const b=await r.blob();
+const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='meme_cat_reel7.mp4';document.body.appendChild(a);a.click();s.textContent='완료 '+b.size;}
+</script></body></html>
